@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard Interativo de Lucros</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <main id="mainContent">
+    <h1>Calculadora de Lucros</h1>
+
+    <!-- Drawer lateral de Inputs (Esquerdo ) -->
+    <div id="drawerBar" class="drawerBar">Calcular</div>
+    <aside id="drawerInputs" class="drawer">
+      <div class="drawerHeader">
+        <h2>Entradas</h2>
+        <button id="closeDrawerBtn" class="closeDrawer">X</button>
+      </div>
+      <form id="calcForm" class="drawerContent" onsubmit="event.preventDefault();">
+        <div id="error-container"></div>
+        <fieldset>
+          <label>Preço do Produto (R$):<input type="number" id="precoProduto" value="1000" step="0.01"> </label>
+          <label>Custo do Produto (R$):<input type="number" id="custoProduto" value="500" step="0.01"></label>
+          <label>Quantidade Vendida:<input type="number" id="quantidadeVendida" value="50"></label>
+        </fieldset>
+        <fieldset>
+          <label>Aluguel (R$):<input type="number" id="aluguel" value="5000" step="0.01"></label>
+          <label>Contas (R$):<input type="number" id="contas" value="8000" step="0.01"></label>
+          <label>Funcionários:<input type="number" id="quantidadeFuncionarios" value="5"></label>
+          <label>Salário (R$):<input type="number" id="salarioFuncionario" value="1500" step="0.01"></label>
+        </fieldset>
+        <fieldset>
+          <label>Comissão (%):<input type="number" id="comissaoEquipe" value="10" step="0.01"></label>
+          <label>Imposto (%):<input type="number" id="imposto" value="40" step="0.01"></label>
+        </fieldset>
+        <button type="submit" id="calcular">Calcular</button>
+      </form>
+    </aside>
+
+    <!-- Gráfico -->
+    <div class="quadroGrafico initial-hide">
+      <canvas id="graficoPrincipal"></canvas>
+      <button id="btnAlternarGrafico" class="btnAlternarGrafico">Alternar Gráfico</button>
+    </div>
+
+    <!-- Cards de resultados -->
+    <div id="resumoCards" class="initial-hide">
+      
+      <!-- PRIMEIRA LINHA: TOTAIS -->
+      <div class="resumoCard" data-status="neutro" data-tooltip="">
+        <div>Receita Total</div>
+        <div id="cardReceita">R$ 0,00</div>
+      </div>
+      <div class="resumoCard" data-status="neutro" data-tooltip="">
+        <div>Custo Fixo</div>
+        <div id="cardCustoFixo">R$ 0,00</div>
+      </div>
+      <div class="resumoCard" data-status="neutro" data-tooltip="">
+        <div>Custo Variável</div>
+        <div id="cardCustoVariavel">R$ 0,00</div>
+      </div>
+      <div class="resumoCard" data-status="neutro" data-tooltip="">
+        <div>Custo Total</div>
+        <div id="cardCustoTotal">R$ 0,00</div>
+      </div>
+      <div class="resumoCard" data-status="neutro" data-tooltip="">
+        <div>Lucro Bruto</div>
+        <div id="cardLucro">R$ 0,00</div>
+      </div>
+      
+      <div class="card-row-break"></div>
+
+      <!-- SEGUNDA LINHA: ANÁLISE UNITÁRIA -->
+      <div class="resumoCard" data-status="neutro" data-tooltip="">
+        <div>Ponto de Equilíbrio</div>
+        <div id="cardPontoEquilibrio">R$ 0,00</div>
+      </div>
+      <div class="resumoCard" data-status="neutro" data-tooltip="">
+        <div>Custo Variável Unit.</div>
+        <div id="cardCustoVariavelUnit">R$ 0,00</div>
+      </div>
+      <div class="resumoCard" data-status="neutro" data-tooltip="">
+        <div>Margem Contrib. Unit.</div>
+        <div id="cardMargemContribuicaoUnit">R$ 0,00</div>
+      </div>
+      <div class="resumoCard" data-status="neutro" data-tooltip="">
+        <div>Comissão por Unidade</div>
+        <div id="cardComissaoUnidade">R$ 0,00</div>
+      </div>
+      <div class="resumoCard" data-status="neutro" data-tooltip="">
+        <div>Imposto s/ Comissão</div>
+        <div id="cardImpostoSobreComissao">R$ 0,00</div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Drawer lateral da Tabela X/Y (Direito) -->
+  <div id="drawerBarXY" class="drawerBarXY">Tabela X/Y</div>
+  <aside id="drawerTabelaXY" class="drawerXY">
+    <div id="resizeHandleXY" class="resize-handle"></div>
+    <div class="drawerHeader">
+      <h2>Tabela X/Y</h2>
+      <button id="closeDrawerXYBtn" class="closeDrawer">X</button>
+    </div>
+    <div class="drawerContentXY">
+      <h2 id="legendaXY">Valores X/Y</h2>
+      <div class="tableWrapper">
+        <table id="tabelaXY">
+          <thead><tr id="cabecalhoXY"><th>Quantidade (X)</th><th>Valor (Y)</th></tr></thead>
+          <tbody id="corpoXY"></tbody>
+        </table>
+      </div>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
